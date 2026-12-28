@@ -1,5 +1,5 @@
 // The site's pages as HTML: the home page, each category's pages, the two
-// guides (site/guides.ts) and the not-found page. Our picks and every
+// guides (site/guides.ts), the settings and the not-found page. Our picks and every
 // category page can be read without JavaScript; site/browser/main.ts adds
 // the search and filters, which cover every skill.
 import {
@@ -12,9 +12,10 @@ import {
 import { repositoryUrl, siteName, siteUrl } from "./config.ts";
 import { chooseGuide, type Guide, installGuide } from "./guides.ts";
 import { escapeHtml } from "./html.ts";
-import { iconSprite } from "./icons.ts";
+import { cogIcon, iconSprite } from "./icons.ts";
 import { type FooterDialog, policies } from "./policies.ts";
 import { categoryUrl, structuredData } from "./seo.ts";
+import { defaultOf, settingNames, settings } from "./settings.ts";
 import { agents, icon, type Skill, skillItem } from "./skill.ts";
 
 export interface Site {
@@ -23,6 +24,8 @@ export interface Site {
   readonly dialogs: readonly FooterDialog[];
   /** The built files' addresses, from the root: `/assets/…`. */
   readonly assets: {
+    /** Sets the mode and theme before the page is drawn. */
+    readonly look: string;
     readonly script: string;
     readonly style: string;
     /** The illustrations, on the pages that have them (site/demos/). */
@@ -31,6 +34,9 @@ export interface Site {
     readonly fonts: readonly string[];
   };
 }
+
+/** The day the settings page last changed. */
+export const settingsUpdated = "2026-12-28";
 
 /** How many skills a category page lists before going on to the next. */
 export const perPage = 100;
@@ -106,6 +112,7 @@ ${indexed}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/site.webmanifest">
 ${site.assets.fonts.map((font) => `<link rel="preload" href="${font}" as="font" type="font/woff2" crossorigin>`).join("\n")}
+<script src="${site.assets.look}"></script>
 <link rel="stylesheet" href="${site.assets.style}">
 <script type="module" src="${site.assets.script}" blocking="render"></script>
 ${demos ? `<link rel="stylesheet" href="${site.assets.demos.style}">\n<script type="module" src="${site.assets.demos.script}"></script>` : ""}
@@ -140,7 +147,7 @@ ${html}
   .join("\n")}`;
 }
 
-type Section = "skills" | "install" | "choose";
+type Section = "skills" | "install" | "choose" | "settings";
 
 function layout(
   site: Site,
@@ -168,6 +175,7 @@ ${link("install", `/${installGuide.id}/`, "Install a skill")}
 ${link("choose", `/${chooseGuide.id}/`, "How we choose")}
 </ul>
 </nav>
+<a class="icon-button settings-link" href="/settings/" aria-label="Settings" title="Settings"${section === "settings" ? ' aria-current="page"' : ""}>${cogIcon}</a>
 </header>
 <div class="columns">
 <aside class="menu" aria-label="Menu">
@@ -340,9 +348,9 @@ export function homePage(site: Site): string {
 <div class="results-tools" id="results-tools" hidden>
 <label for="sort">Sort by</label>
 <select id="sort" name="sort" form="finder">
-<option value="">Best first</option>
-<option value="stars">GitHub stars</option>
-<option value="name">Name</option>
+${Object.entries(settings.sort.options)
+  .map(([value, label]) => `<option value="${value}">${label}</option>`)
+  .join("\n")}
 </select>
 <button type="reset" form="finder" class="button">Clear all</button>
 </div>
@@ -350,7 +358,7 @@ export function homePage(site: Site): string {
 <section id="results" aria-labelledby="results-title" hidden>
 <h2 class="visually-hidden" id="results-title">Matching skills</h2>
 <ul class="skills" id="results-list"></ul>
-<button type="button" class="button more-button" id="more" hidden>Show more skills</button>
+<div id="more" hidden></div>
 <p class="empty" id="empty" hidden><strong>No skills match.</strong> Try fewer or different words, or clear the filters.</p>
 </section>
 <div id="picks">
@@ -496,6 +504,57 @@ ${[...html.matchAll(/<h2 id="([^"]+)">(.+?)<\/h2>/g)].map(([, id = "", text = ""
         url,
         updated: guide.updated,
         crumbs: [{ name: guide.title, url }],
+      }),
+    }),
+  });
+}
+
+export function settingsPage(site: Site): string {
+  const title = `Settings | ${siteName}`;
+  const description =
+    "Choose light or dark mode, one of six colour themes, how much moves, and how skills are sorted and opened. Your choices stay in your browser.";
+  const url = `${siteUrl}/settings/`;
+  const fields = settingNames.map((name) => {
+    const setting = settings[name];
+    const hint = "hint" in setting ? setting.hint : undefined;
+    const choices = Object.entries(setting.options).map(
+      ([value, label]) =>
+        `<label class="option"><input type="radio" name="${name}" value="${value}"${value === defaultOf(name) ? " checked" : ""}><span class="option-label">${label}</span>${name === "theme" ? `<span class="swatch" data-swatch="${value}"></span>` : ""}</label>`,
+    );
+    return `<fieldset${hint === undefined ? "" : ` aria-describedby="${name}-hint"`}>
+<legend>${setting.label}</legend>
+${hint === undefined ? "" : `<p id="${name}-hint">${hint}</p>`}
+<div class="choices">
+${choices.join("\n")}
+</div>
+</fieldset>`;
+  });
+  return layout(site, {
+    section: "settings",
+    sidebar: categoryNav(site),
+    main: `<div class="hero">
+<h1>Settings</h1>
+<p>Changes happen straight away and are kept in this browser.</p>
+<noscript><p>The settings need JavaScript, which is turned off. The site follows your device's light or dark mode.</p></noscript>
+</div>
+<form class="settings" id="settings">
+${fields.join("\n")}
+<div class="settings-end">
+<button type="reset" class="button">Reset all settings</button>
+<p id="settings-status" role="status"></p>
+</div>
+</form>`,
+    headHtml: head({
+      site,
+      title,
+      description,
+      url,
+      data: structuredData({
+        title,
+        description,
+        url,
+        updated: settingsUpdated,
+        crumbs: [{ name: "Settings", url }],
       }),
     }),
   });

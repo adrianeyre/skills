@@ -26,6 +26,15 @@ const folder = join(
   "../node_modules/@phosphor-icons/core/assets/fill",
 );
 
+/** The cog that opens the settings, from the same set. */
+export const cogIcon = readFileSync(
+  join(folder, "gear-six-fill.svg"),
+  "utf8",
+).replace(
+  "<svg ",
+  '<svg fill="currentColor" aria-hidden="true" focusable="false" ',
+);
+
 /** Every category's icon, hidden, for `icon()` in site/skill.ts to use. */
 export const iconSprite = `<svg hidden>${Object.entries(names)
   .map(([id, name]) => {

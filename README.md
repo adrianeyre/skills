@@ -22,6 +22,8 @@ and other AI agents, in one place you can search:
 - **Ratings out of 5** worked out from facts anyone can check, not votes.
 - **Guides** to [installing a skill](https://skills.adrianeyre.co.uk/install/)
   safely and [how skills are chosen and rated](https://skills.adrianeyre.co.uk/how-we-choose/).
+- **Settings** for light or dark mode, six colour themes, motion, the order of
+  results and where skills open.
 - **Built to WCAG 2.2 AA**, light and dark, from a phone to a wide screen.
 
 | Search and filter                                                         | In dark mode                                             |

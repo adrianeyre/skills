@@ -10,7 +10,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
-import { build as bundle } from "esbuild";
+import { build as bundle, type Plugin } from "esbuild";
 import { categories, loadCatalogue } from "./catalogue.ts";
 import { siteDomain } from "./config.ts";
 import { chooseGuide, installGuide } from "./guides.ts";
@@ -19,20 +19,39 @@ import {
   guidePage,
   homePage,
   notFoundPage,
+  settingsPage,
+  settingsUpdated,
   type Site,
 } from "./page.ts";
 import { footerDialogs } from "./policies.ts";
 import { llmsTxt, robotsTxt, sitemapXml } from "./seo.ts";
 import { pack, type Skill } from "./skill.ts";
+import { themesCss } from "./themes.ts";
 
 const root = join(import.meta.dirname, "..");
 export const output = join(root, "dist");
+
+/** Puts the themes where site/styles.css imports them. */
+const themesPlugin: Plugin = {
+  name: "themes",
+  setup(build) {
+    build.onResolve({ filter: /^site:themes$/ }, ({ path }) => ({
+      path,
+      namespace: "themes",
+    }));
+    build.onLoad({ filter: /.*/, namespace: "themes" }, () => ({
+      contents: themesCss(),
+      loader: "css",
+    }));
+  },
+};
 
 /** Bundles the script and stylesheet, with a hash of each file in its name. */
 async function buildAssets(skills: readonly Skill[]): Promise<Site["assets"]> {
   const { metafile } = await bundle({
     absWorkingDir: root,
     entryPoints: {
+      look: "site/browser/look.ts",
       main: "site/browser/main.ts",
       demos: "site/demos/main.tsx",
       styles: "site/styles.css",
@@ -46,6 +65,7 @@ async function buildAssets(skills: readonly Skill[]): Promise<Site["assets"]> {
     target: ["es2022", "chrome111", "firefox113", "safari16.4"],
     loader: { ".woff2": "file" },
     metafile: true,
+    plugins: [themesPlugin],
     jsx: "automatic",
     define: { "process.env.NODE_ENV": '"production"' },
   });
@@ -66,6 +86,7 @@ async function buildAssets(skills: readonly Skill[]): Promise<Site["assets"]> {
   writeFileSync(join(output, indexFile), index);
   return {
     index: indexFile,
+    look: built("look", ".js"),
     script: built("main", ".js"),
     style: built("styles", ".css"),
     demos: { script: built("demos", ".js"), style: built("demos", ".css") },
@@ -95,6 +116,11 @@ export async function buildSite(): Promise<void> {
   };
   const pages = [
     { path: "/", html: homePage(site), updated: catalogue.updated },
+    {
+      path: "/settings/",
+      html: settingsPage(site),
+      updated: settingsUpdated,
+    },
     ...[installGuide, chooseGuide].map((guide) => ({
       path: `/${guide.id}/`,
       html: guidePage(site, guide),

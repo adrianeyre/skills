@@ -4,7 +4,7 @@
 
 The site is plain HTML files, built by a script and served by GitHub Pages.
 There's no server and no framework. Our picks and every category can be read
-without JavaScript; the search and filters need it.
+without JavaScript; the search, filters and settings need it.
 
 ## Where things are
 
@@ -19,7 +19,9 @@ without JavaScript; the search and filters need it.
 | `site/guides.ts`       | The text of the two guides                                      |
 | `site/policies.ts`     | The footer's dialogs, including the changelog                   |
 | `site/seo.ts`          | Structured data, the sitemap, `robots.txt` and `llms.txt`       |
-| `site/browser/main.ts` | The search, filters, dialogs and the menu's width               |
+| `site/settings.ts`     | What the settings page offers                                   |
+| `site/themes.ts`       | Every theme's colours                                           |
+| `site/browser/main.ts` | The search, filters, dialogs, settings and the menu's width     |
 | `site/demos/`          | The illustrations                                               |
 | `site/brand/`          | The icon and share image, as drawn; `site/public/` has the PNGs |
 
@@ -36,6 +38,6 @@ without JavaScript; the search and filters need it.
 
 ## What the browser stores
 
-Only the menu's width, in local storage, once someone changes it. The search
-and filters are kept in the page's address. If you store anything else,
-update the privacy and cookie policies in `site/policies.ts`.
+Only the settings and the menu's width, in local storage, each once someone
+changes it from the default. The search and filters are kept in the page's
+address. If you store anything else, update the privacy and cookie policies in `site/policies.ts`.

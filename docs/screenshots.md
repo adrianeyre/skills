@@ -27,6 +27,10 @@ looks.
 
 ![How we choose and rate skills](images/how-we-choose.png)
 
+## Settings
+
+![The settings page: mode, theme and more](images/settings.png)
+
 ## A dialog from the footer
 
 ![The accessibility statement, open over the home page](images/accessibility.png)

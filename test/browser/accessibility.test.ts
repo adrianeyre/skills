@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import { test } from "node:test";
 import type { AxeResults } from "axe-core";
 import type { Page } from "playwright-core";
+import { themes } from "../../site/themes.ts";
 import { useSite } from "./browser.ts";
 
 const open = useSite();
@@ -43,6 +44,7 @@ for (const colorScheme of ["light", "dark"] as const) {
       "/category/ai/2/",
       "/install/",
       "/how-we-choose/",
+      "/settings/",
       "/404.html",
     ]) {
       const page = await open(path, { colorScheme });
@@ -71,12 +73,29 @@ for (const colorScheme of ["light", "dark"] as const) {
   });
 }
 
+test("axe finds nothing wrong with any theme, light or dark", async () => {
+  const page = await open("/settings/");
+  for (const mode of ["light", "dark"]) {
+    for (const theme of Object.keys(themes)) {
+      await page.goto(new URL("/settings/", page.url()).href);
+      await page.locator(`[name=mode][value=${mode}]`).check();
+      await page.locator(`[name=theme][value=${theme}]`).check();
+      await check(page, `settings, ${theme}, ${mode}`);
+      await page.goto(new URL("/?q=postgres", page.url()).href);
+      await page.locator("#results .skill").first().waitFor();
+      await check(page, `results, ${theme}, ${mode}`);
+    }
+  }
+  await page.close();
+});
+
 test("pages reflow at 320 pixels wide without scrolling sideways", async () => {
   for (const path of [
     "/",
     "/?q=react",
     "/install/",
     "/how-we-choose/",
+    "/settings/",
     "/category/cloud/",
   ]) {
     const page = await open(path, { viewport: { width: 320, height: 256 } });

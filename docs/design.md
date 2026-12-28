@@ -7,8 +7,9 @@
 The site is built to meet WCAG 2.2 at Level AA. When you change it, keep to
 these:
 
-- Colours are tokens at the top of `site/styles.css`, for light and dark.
-  Text needs 4.5:1 contrast, and controls 3:1.
+- Colours are tokens in `site/themes.ts`: six themes, each in light and dark.
+  Text needs 4.5:1 contrast, and controls 3:1. Use the tokens, never a colour
+  of your own, so every theme works.
 - The header, menu and footer stay in view, so anything focused has to stop
   clear of them. They stop sticking in short windows, such as at 400% zoom.
 - Nothing needs a drag. The menu's edge can also be moved with the arrow

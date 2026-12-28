@@ -52,7 +52,7 @@ export const policies: readonly FooterDialog[] = [
     html: `
 <p class="updated">Last updated: December 2026</p>
 <h3>What this site collects</h3>
-<p>Nothing. There are no accounts, forms that send anything, analytics, adverts or tracking. Searching and filtering happen in your browser. If you change the width of the menu, your browser remembers it, and it isn't sent to us. Fonts and images come from this site, not from other companies.</p>
+<p>Nothing. There are no accounts, forms that send anything, analytics, adverts or tracking. Searching and filtering happen in your browser. If you change a setting or the width of the menu, your browser remembers it, and it isn't sent to us. Fonts and images come from this site, not from other companies.</p>
 <p>Your search and filters are added to the page's address so you can share or bookmark them. If you reload the page or open a link like that, the address, including the search, goes to the companies that host the site.</p>
 <h3>Who else is involved</h3>
 <p>The site is hosted on GitHub Pages and delivered through Cloudflare. Like any web host, they receive your IP address and browser details when you load a page, and may keep them in their logs. Their own policies apply:</p>
@@ -89,15 +89,15 @@ export const policies: readonly FooterDialog[] = [
     html: `
 <p class="updated">Last updated: December 2026</p>
 <h3>This site doesn't set cookies</h3>
-<p>There's nothing to accept or refuse. The light or dark theme follows your device's setting.</p>
+<p>There's nothing to accept or refuse. Light or dark mode follows your device unless you choose one in the <a href="/settings/">settings</a>.</p>
 <h3>What your browser stores</h3>
-<p>If you change the width of the menu, the site saves it in your browser's local storage, so it's the same on your next visit:</p>
+<p>If you change a setting or the width of the menu, the site saves it in your browser's local storage, so it's the same on your next visit:</p>
 <ul>
-<li><strong>Name:</strong> <code>menu-width</code></li>
-<li><strong>What it holds:</strong> the width you chose, and nothing about you</li>
-<li><strong>How long it stays:</strong> until you set the menu back to its narrowest or clear this site's data in your browser</li>
+<li><strong>Names:</strong> <code>mode</code>, <code>theme</code>, <code>motion</code>, <code>sort</code>, <code>links</code> and <code>menu-width</code></li>
+<li><strong>What they hold:</strong> the choice you made, and nothing about you</li>
+<li><strong>How long they stay:</strong> until you change back, reset all settings, or clear this site's data in your browser</li>
 </ul>
-<p>It's only saved because you asked for that width. It never leaves your browser, and nobody else can read it.</p>
+<p>Each is only saved because you chose it. It never leaves your browser, and nobody else can read it.</p>
 <h3>Cookies from the host</h3>
 <p>The site is delivered through Cloudflare, which can set a strictly necessary security cookie if it needs to tell visitors from bots. <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" target="_blank" rel="noopener noreferrer">Cloudflare lists its cookies${newTab}</a>.</p>`,
   },
@@ -111,11 +111,11 @@ export const policies: readonly FooterDialog[] = [
 <ul>
 <li><strong>Keyboard:</strong> everything works without a mouse, focus is always visible, and a skip link leads each page.</li>
 <li><strong>Screen readers:</strong> pages have landmarks and ordered headings, and the number of matching skills is announced as you search.</li>
-<li><strong>Colour:</strong> text has at least 4.5:1 contrast, and controls and focus outlines at least 3:1, in both light and dark. Nothing relies on colour alone.</li>
+<li><strong>Colour:</strong> text has at least 4.5:1 contrast, and controls and focus outlines at least 3:1, in every theme, light and dark. Nothing relies on colour alone.</li>
 <li><strong>Zoom:</strong> pages reflow at 400% zoom without scrolling sideways, and the header, filters and footer stop sticking when the window is short.</li>
 <li><strong>Target size:</strong> controls are at least 24 by 24 pixels.</li>
 <li><strong>Dragging:</strong> the menu's edge can also be moved with the arrow keys, or clicked to switch between narrow and wide.</li>
-<li><strong>Motion:</strong> the demo on the home page plays once and has a button to stop it. If your device asks for reduced motion, it shows a still picture instead.</li>
+<li><strong>Motion:</strong> the demo on the home page plays once and has a button to stop it. If your device or your settings ask for reduced motion, it shows a still picture instead.</li>
 </ul>
 <h3>How it's checked</h3>
 <p>Every change is tested with the axe-core accessibility engine in light and dark, along with keyboard use, focus and reflow in a real browser. Automatic checks can't find every problem, and the site hasn't had an independent audit.</p>

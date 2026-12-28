@@ -1,7 +1,8 @@
 // What the pages do beyond their HTML: the home page's search and filters,
 // and dialogs in browsers that don't yet open them from HTML alone.
-// The search and filters live in the page's address. The one thing stored is
-// the menu's width, in this browser, once someone changes it.
+// The search and filters live in the page's address. The settings and the
+// menu's width are stored, in this browser, once someone changes them.
+import { defaultOf, settingNames } from "../settings.ts";
 import {
   byRating,
   type SearchIndex,
@@ -9,6 +10,75 @@ import {
   skillItem,
   unpack,
 } from "../skill.ts";
+import {
+  applyPreferences,
+  changedEvent,
+  preference,
+  resetPreferences,
+  setPreference,
+} from "./preferences.ts";
+
+/* ---------- Settings ---------- */
+
+// site/browser/look.ts has already applied them. This keeps up with changes
+// made in another tab, or on the settings page before coming back here.
+addEventListener("storage", applyPreferences);
+addEventListener("pageshow", (event) => {
+  if (event.persisted) applyPreferences();
+});
+
+// The browser's own bar matches the page.
+const colourBar = () => {
+  const page = getComputedStyle(document.documentElement).getPropertyValue(
+    "--page",
+  );
+  for (const meta of document.querySelectorAll("meta[name=theme-color]")) {
+    meta.setAttribute("content", page.trim());
+  }
+};
+addEventListener(changedEvent, colourBar);
+matchMedia("(prefers-color-scheme: dark)").addEventListener(
+  "change",
+  colourBar,
+);
+colourBar();
+
+// Set as a skill is opened, so it covers search results too.
+document.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) return;
+  const link = event.target.closest<HTMLAnchorElement>(".skill h3 a");
+  if (link === null) return;
+  const newTab = preference("links") === "new";
+  link.target = newTab ? "_blank" : "";
+  link.rel = newTab ? "noopener" : "";
+});
+
+const settingsForm = document.querySelector<HTMLFormElement>("#settings");
+if (settingsForm !== null) {
+  const status = document.getElementById("settings-status");
+  const inputs = [...settingsForm.querySelectorAll("input")];
+  const show = () => {
+    for (const name of settingNames) {
+      const value = preference(name);
+      for (const input of inputs) {
+        if (input.name === name) input.checked = input.value === value;
+      }
+    }
+  };
+  settingsForm.addEventListener("change", ({ target }) => {
+    if (!(target instanceof HTMLInputElement)) return;
+    const name = settingNames.find((each) => each === target.name);
+    if (name !== undefined) setPreference(name, target.value);
+    if (status !== null) status.textContent = "";
+  });
+  settingsForm.addEventListener("reset", (event) => {
+    event.preventDefault();
+    resetPreferences();
+    if (status !== null) status.textContent = "All settings are reset.";
+  });
+  addEventListener(changedEvent, show);
+  show();
+}
 
 /* ---------- The sticky header and footer ---------- */
 
@@ -151,9 +221,11 @@ function resizes(edge: HTMLElement, menu: HTMLElement): void {
     show(to);
     save();
   });
-  addEventListener("resize", () => {
-    show(saved());
-  });
+  for (const event of ["resize", changedEvent]) {
+    addEventListener(event, () => {
+      show(saved());
+    });
+  }
   edge.hidden = false;
   show(saved());
 }
@@ -175,7 +247,7 @@ function finder(form: HTMLFormElement): void {
   const tools = find("results-tools");
   const results = find("results");
   const list = find("results-list");
-  const more = find("more") as HTMLButtonElement;
+  const more = find("more");
   const empty = find("empty");
   const picks = find("picks");
   const active = find("filters-active");
@@ -280,12 +352,19 @@ function finder(form: HTMLFormElement): void {
     shown += next.length;
     more.hidden = shown >= found.length;
   };
-  more.addEventListener("click", () => {
-    const first = shown;
-    showMore();
-    // On to the first of the new ones, since the button moves or goes.
-    list.children[first]?.querySelector("a")?.focus();
-  });
+  // #more marks the end of the list. More are added before it comes into
+  // view, so scrolling, or tabbing through the links, never has to wait.
+  const nearEnd = new IntersectionObserver(
+    ([entry]) => {
+      if (entry?.isIntersecting !== true) return;
+      showMore();
+      // Watched afresh, or a tall window that's still not full gets no more.
+      nearEnd.unobserve(more);
+      nearEnd.observe(more);
+    },
+    { rootMargin: "0px 0px 1000px" },
+  );
+  nearEnd.observe(more);
 
   // Only a change is written, so screen readers aren't told it twice.
   const say = (message: string) => {
@@ -377,7 +456,9 @@ function finder(form: HTMLFormElement): void {
     // Best first also puts skills named after the search ahead of those
     // that only mention it.
     const named = ({ name }: Entry) =>
-      sort.value === "" && words.every((word) => name.includes(word)) ? 1 : 0;
+      sort.value === "best" && words.every((word) => name.includes(word))
+        ? 1
+        : 0;
     found = worded
       .filter(({ skill }) => matches(skill, filters))
       .sort((a, b) => named(b) - named(a) || order(a, b))
@@ -400,13 +481,17 @@ function finder(form: HTMLFormElement): void {
 
   const saveToAddress = () => {
     const parameters = new URLSearchParams();
-    const values = {
-      q: search.value.trim(),
-      ...readFilters(),
-      sort: sort.value,
-    };
+    const values = { q: search.value.trim(), ...readFilters() };
     for (const [name, value] of Object.entries(values)) {
       if (value !== "") parameters.set(name, value);
+    }
+    // A shared search keeps its order, whatever the other person's setting.
+    const usual = preference("sort");
+    if (
+      sort.value !== usual ||
+      (sort.value !== defaultOf("sort") && parameters.size > 0)
+    ) {
+      parameters.set("sort", sort.value);
     }
     const query = parameters.toString();
     history.replaceState(
@@ -421,10 +506,15 @@ function finder(form: HTMLFormElement): void {
     for (const { input } of options) {
       if (parameters.get(input.name) === input.value) input.checked = true;
     }
-    const order = parameters.get("sort") ?? "";
-    if ([...sort.options].some(({ value }) => value === order)) {
-      sort.value = order;
+    const usual = preference("sort");
+    const order = parameters.get("sort");
+    for (const option of sort.options) {
+      // What "Clear all" goes back to.
+      option.defaultSelected = option.value === usual;
     }
+    sort.value = [...sort.options].some(({ value }) => value === order)
+      ? (order ?? usual)
+      : usual;
   };
 
   const changed = () => {

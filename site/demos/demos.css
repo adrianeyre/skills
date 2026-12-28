@@ -3,12 +3,12 @@
 .sd .ss-stage,
 .ad .ss-stage,
 .fd .ss-stage {
-  --ss-accent: #0a6847;
-  --ss-accent-soft: #dcefe4;
+  --ss-accent: var(--primary);
+  --ss-accent-soft: var(--primary-soft);
   --ss-font: "IBM Plex Sans", system-ui, sans-serif;
   --ss-mono: "JetBrains Mono", ui-monospace, monospace;
   --ss-well: var(--well);
-  --ss-text: #4a5d54;
+  --ss-text: var(--muted);
   overflow: hidden;
   border-radius: 14px;
   background: var(--ss-well);
@@ -17,11 +17,11 @@
 .sd .ss-stage[data-theme="dark"],
 .ad .ss-stage[data-theme="dark"],
 .fd .ss-stage[data-theme="dark"] {
-  --ss-accent: #6adba9;
-  --ss-accent-soft: #173a2b;
-  --ss-accent-text: #6adba9;
+  --ss-accent: var(--primary);
+  --ss-accent-soft: var(--primary-soft);
+  --ss-accent-text: var(--primary);
   --ss-well: var(--well);
-  --ss-text: #a5b8ae;
+  --ss-text: var(--muted);
 }
 
 /* ---------- Search and install ---------- */
