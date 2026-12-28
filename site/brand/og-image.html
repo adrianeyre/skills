@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- The share image, 1200 by 630. `pnpm images` turns it into a PNG. -->
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <title>Share image</title>
+    <style>
+      @font-face {
+        font-family: "IBM Plex Sans";
+        src: url("../../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2");
+        font-weight: 100 700;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2");
+        font-weight: 100 800;
+      }
+      body {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        align-items: center;
+        gap: 60px;
+        box-sizing: border-box;
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        padding: 0 80px;
+        background: #0a6847;
+        color: #fff;
+        font-family: "IBM Plex Sans";
+      }
+      h1 {
+        margin: 0;
+        font-size: 82px;
+        font-weight: 650;
+        letter-spacing: -0.03em;
+        line-height: 1.04;
+      }
+      p {
+        margin: 32px 0 0;
+        color: #d6f2e3;
+        font-size: 34px;
+        line-height: 1.35;
+      }
+      .address {
+        color: #c1f56f;
+        font:
+          500 27px "JetBrains Mono",
+          monospace;
+      }
+      svg {
+        width: 300px;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>The best agent skills</h1>
+      <p>For Claude, Codex, Cursor, Gemini CLI and GitHub Copilot</p>
+      <p class="address">skills.adrianeyre.co.uk</p>
+    </div>
+    <svg viewBox="92 52 368 368" aria-hidden="true">
+      <g fill="#fff">
+        <rect x="104" y="104" width="136" height="136" rx="30" />
+        <rect x="104" y="272" width="136" height="136" rx="30" />
+        <rect x="272" y="272" width="136" height="136" rx="30" />
+      </g>
+      <rect
+        x="284"
+        y="92"
+        width="136"
+        height="136"
+        rx="30"
+        transform="rotate(45 352 160)"
+        fill="#c1f56f"
+      />
+    </svg>
+  </body>
+</html>

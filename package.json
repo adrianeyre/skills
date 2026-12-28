@@ -1,0 +1,74 @@
+{
+  "name": "skills",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A searchable directory of the best agent skills for Claude, Codex, Cursor, Gemini CLI, GitHub Copilot and other AI agents.",
+  "homepage": "https://skills.adrianeyre.co.uk",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch-path=site --watch-path=data site/serve.ts",
+    "build": "node site/build.ts",
+    "preview": "node site/serve.ts",
+    "images": "node site/brand/render.ts",
+    "screenshots": "node scripts/screenshots.ts",
+    "catalogue": "node scripts/update-catalogue.ts",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
+    "test": "node site/build.ts && node --test \"test/**/*.test.ts\"",
+    "test:unit": "node site/build.ts && node --test \"test/*.test.ts\"",
+    "test:behaviour": "node site/build.ts && node --test test/browser/behaviour.test.ts",
+    "test:accessibility": "node site/build.ts && node --test test/browser/accessibility.test.ts",
+    "typecheck": "tsc && tsc -p site/browser && tsc -p site/demos",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "release": "semantic-release"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adrianeyre/skills.git"
+  },
+  "engines": {
+    "node": ">=26.15.1",
+    "pnpm": ">=12.31.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=26.15.1",
+      "onFail": "download"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.31.0",
+      "onFail": "download"
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@fontsource-variable/ibm-plex-sans": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@phosphor-icons/core": "^2.1.1",
+    "@semantic-release/changelog": "^8.0.0",
+    "@semantic-release/git": "^12.0.0",
+    "@semantic-release/github": "^13.0.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "axe-core": "^4.14.1",
+    "conventional-changelog-conventionalcommits": "^10.4.3",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "lucide-react": "^1.96.0",
+    "marked": "^18.4.4",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "semantic-release": "^26.0.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.77.0"
+  }
+}

@@ -1,0 +1,1418 @@
+/* The website's styles. Colours are tokens, light first and dark under
+   prefers-color-scheme. Text pairs meet 4.5:1 and controls 3:1 (WCAG 2.2
+   AA); test/browser/accessibility.test.ts checks them with axe-core in both themes. */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --page: #f3f7f4;
+  --surface: #ffffff;
+  --ink: #10211a;
+  --muted: #4a5d54;
+  --line: #d3dfd8;
+  --control-line: #6c8177;
+  --primary: #0a6847;
+  --primary-soft: #dcefe4;
+  --on-primary: #ffffff;
+  --only: #7a4100;
+  --only-soft: #ffedd3;
+  --backdrop: rgb(9 20 15 / 55%);
+  --well: #e3ece6;
+
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Wide enough for every filter on one line. */
+  --menu-narrowest: 21;
+  --menu-width: calc(var(--menu-narrowest) * 1rem);
+  --radius: 0.6rem;
+  --card-radius: 0.875rem;
+  --shadow: 0 1px 2px rgb(16 33 26 / 5%);
+  --shadow-lift:
+    0 1px 2px rgb(16 33 26 / 6%), 0 12px 24px -12px rgb(16 33 26 / 22%);
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --star: #9a5a00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0c1511;
+    --surface: #14211b;
+    --ink: #e6f0ea;
+    --muted: #a5b8ae;
+    --line: #283a31;
+    --control-line: #71897d;
+    --primary: #6adba9;
+    --primary-soft: #173a2b;
+    --on-primary: #06170f;
+    --only: #ffc98a;
+    --only-soft: #3b2810;
+    --backdrop: rgb(0 0 0 / 65%);
+    --well: #1a2a22;
+    --star: #ffc555;
+    --shadow: none;
+    --shadow-lift: 0 12px 24px -12px rgb(0 0 0 / 70%);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-padding-block: calc(var(--header-height, 4rem) + 1rem)
+    calc(var(--footer-height, 3rem) + 1rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* The page behind an open dialog stays put. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+ul,
+ol {
+  padding: 0;
+}
+
+nav ul,
+nav ol,
+.skills {
+  list-style: none;
+}
+
+a {
+  color: var(--primary);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 0.2rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  inset: 0.5rem auto auto 0.5rem;
+  z-index: 3;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+/* ---------- Header, columns and headings ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding: 0.6rem var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.site-header ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.site-header nav a {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-header [aria-current] {
+  background: var(--primary-soft);
+  font-weight: 600;
+}
+
+.site-header a:hover {
+  text-decoration: underline;
+}
+
+.columns {
+  flex: 1;
+}
+
+.sidebar {
+  padding: 1rem var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+main {
+  min-width: 0;
+  max-width: 100rem;
+  container-type: inline-size;
+  padding: 0 var(--gutter) 4rem;
+}
+
+.hero {
+  padding-block: clamp(1.25rem, 3vw, 2rem) 1.25rem;
+}
+
+.hero h1 {
+  font-size: clamp(1.875rem, 1.1rem + 2.4cqi, 3.5rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.hero p {
+  max-width: 100ch;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.hero p a {
+  color: inherit;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.hero .hero-links a {
+  color: var(--ink);
+}
+
+.hero .hero-links .button-primary {
+  color: var(--on-primary);
+}
+
+.hero-home {
+  display: grid;
+  gap: 1.75rem 2.5rem;
+  align-items: center;
+}
+
+.hero-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: end;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.demo-button {
+  min-height: 1.75rem;
+  padding: 0.1rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* The illustrations draw themselves into these, which hold their space. */
+.demo {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.demo-search {
+  aspect-ratio: 560 / 400;
+}
+
+.demo-agents {
+  min-height: 196px;
+  background: var(--well);
+}
+
+.demo-folder {
+  aspect-ratio: 640 / 250;
+}
+
+@media (width < 34rem) {
+  .demo-search {
+    aspect-ratio: 358 / 340;
+  }
+
+  .demo-folder {
+    aspect-ratio: 358 / 250;
+  }
+}
+
+@container (min-width: 56rem) {
+  .hero-home {
+    grid-template-columns: minmax(0, 1fr) min(55%, 42rem);
+  }
+}
+
+@media (scripting: none) {
+  .demo {
+    display: none;
+  }
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.875rem;
+  margin-bottom: 2.5rem;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.tile strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tile a {
+  display: inline-block;
+}
+
+.tile .demo {
+  width: calc(100% + 2.5rem);
+  margin: -1.25rem -1.25rem 0;
+}
+
+.tile .demo {
+  overflow: hidden;
+  border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) 0
+    0;
+}
+
+.tile-figure {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 7rem;
+}
+
+.tile-figure .stars {
+  font-size: 2.75rem;
+}
+
+.tile-figure .icon {
+  width: 5rem;
+  height: 5rem;
+  color: var(--primary);
+}
+
+.is-searching :is(.tiles, .hero-demo, .hero-links) {
+  display: none;
+}
+
+.icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: currentcolor;
+}
+
+/* Results come straight after a small heading. */
+.is-searching .hero {
+  display: block;
+  padding-block: 1.25rem 0.75rem;
+}
+
+.is-searching .hero h1 {
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.is-searching .hero p {
+  display: none;
+}
+
+/* ---------- Search and filters ---------- */
+
+.search label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.search input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.8rem;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.filters {
+  margin-top: 0.75rem;
+}
+
+.filters h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.filters summary {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filters fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Each group of filters, and each category in the page, folds away. */
+.filter-group {
+  margin-top: 0.75rem;
+}
+
+.filter-group > summary,
+.group > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  list-style: none;
+}
+
+.filter-group > summary::-webkit-details-marker,
+.group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.filter-group > summary::after,
+.group > summary::after {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 0.4rem 0.2rem auto;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+:is(.filter-group, .group)[open] > summary::after {
+  margin-bottom: -0.2rem;
+  transform: rotate(225deg);
+}
+
+.filter-group > summary {
+  min-height: 2.25rem;
+  padding: 0.2rem 0.25rem 0.2rem 0.6rem;
+  font-weight: 600;
+}
+
+.filters .filter-group > summary {
+  display: flex;
+}
+
+.filter-chosen {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.filter-group[open] .filter-chosen {
+  display: none;
+}
+
+:is(.filter-group, .group) > summary:hover {
+  background: var(--primary-soft);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.35rem;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: var(--primary-soft);
+}
+
+.option:has(:checked),
+.option[aria-current] {
+  background: var(--primary-soft);
+  font-weight: 600;
+}
+
+a.option {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.option input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.option-label {
+  flex: 1;
+}
+
+.option-count {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.button {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+a.button {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.button-primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+
+.button-primary:hover {
+  background: color-mix(in srgb, var(--primary) 88%, var(--ink));
+}
+
+.button:not(.button-primary):hover {
+  background: var(--primary-soft);
+}
+
+/* ---------- The list ---------- */
+
+.results-bar,
+.results-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.results-bar {
+  justify-content: space-between;
+  min-height: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+#result-count {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+select {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.875rem;
+}
+
+.group + .group {
+  margin-top: 1.75rem;
+}
+
+.group > summary {
+  padding: 0.5rem 0.25rem 0.5rem 0.5rem;
+}
+
+.group > .skills {
+  margin-top: 0.5rem;
+}
+
+.group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.375rem;
+  font-weight: 650;
+}
+
+.group-title .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--primary);
+}
+
+#list-title {
+  margin-bottom: 1rem;
+}
+
+.group-all {
+  margin-top: 0.75rem;
+}
+
+.group-all a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+
+.skill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.skill:hover {
+  border-color: var(--control-line);
+  box-shadow: var(--shadow-lift);
+}
+
+.skill-title {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 0.75rem;
+  align-items: center;
+}
+
+.skill-icon {
+  display: grid;
+  grid-row: span 2;
+  align-self: start;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.6rem;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.skill-icon .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* The whole card opens the skill; links inside it stay on top. */
+.skill h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-radius);
+}
+
+.skill h3 a:focus-visible {
+  outline: none;
+}
+
+.skill h3 a:focus-visible::after {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.skill-notes a {
+  position: relative;
+}
+
+.skill h3 {
+  font: 600 1rem/1.4 var(--mono);
+  letter-spacing: -0.02em;
+  text-wrap: wrap;
+}
+
+.skill h3 a {
+  display: inline-block;
+  overflow-wrap: anywhere;
+}
+
+.skill h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.skill:hover h3 a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.skill-repo {
+  color: var(--muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.skill-about {
+  flex: 1;
+  overflow-wrap: break-word;
+}
+
+.skill-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  align-items: center;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.pick {
+  padding: 0.1rem 0.55rem;
+  border-radius: 0.3rem;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.skill-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+
+.skill-agent {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.skill-agent.is-only {
+  padding: 0.1rem 0.55rem;
+  border-radius: 0.3rem;
+  background: var(--only-soft);
+  color: var(--only);
+  font-weight: 600;
+}
+
+.rating {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Five outlined stars, with as many filled over them as the rating. */
+.stars {
+  position: relative;
+  color: var(--star);
+  font:
+    1.05rem/1 system-ui,
+    sans-serif;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.stars::before {
+  content: "☆☆☆☆☆";
+}
+
+.stars::after {
+  content: "★★★★★";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--filled);
+  overflow: hidden;
+}
+
+.stars-1 {
+  --filled: 20%;
+}
+
+.stars-1-5 {
+  --filled: 30%;
+}
+
+.stars-2 {
+  --filled: 40%;
+}
+
+.stars-2-5 {
+  --filled: 50%;
+}
+
+.stars-3 {
+  --filled: 60%;
+}
+
+.stars-3-5 {
+  --filled: 70%;
+}
+
+.stars-4 {
+  --filled: 80%;
+}
+
+.stars-4-5 {
+  --filled: 90%;
+}
+
+.stars-5 {
+  --filled: 100%;
+}
+
+.more-button {
+  display: block;
+  min-height: 2.75rem;
+  margin: 1.5rem auto 0;
+}
+
+.empty {
+  padding-block: 1.5rem;
+}
+
+/* The sidebar's right edge, to drag. */
+.menu {
+  display: contents;
+}
+
+.resizer {
+  display: none;
+}
+
+/* The sidebar fills the left edge between the header and the footer, and
+   scrolls on its own. */
+@media (min-width: 60rem) {
+  .columns {
+    display: grid;
+    grid-template-columns: var(--menu-width) minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: sticky;
+    top: var(--header-height, 3.6rem);
+    height: calc(
+      100dvh - var(--header-height, 3.6rem) - var(--footer-height, 2.9rem)
+    );
+    padding: 1.25rem 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .sidebar,
+  .resizer {
+    grid-area: 1 / 1;
+  }
+
+  main {
+    grid-area: 1 / 2;
+  }
+
+  .resizer {
+    position: sticky;
+    top: var(--header-height, 3.6rem);
+    z-index: 1;
+    display: block;
+    justify-self: end;
+    width: 1.5rem;
+    height: calc(
+      100dvh - var(--header-height, 3.6rem) - var(--footer-height, 2.9rem)
+    );
+    margin-right: -1.25rem;
+    cursor: col-resize;
+    touch-action: none;
+  }
+
+  /* The line, and a grip to show it moves. */
+  .resizer::before,
+  .resizer::after {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    transform: translateX(-50%);
+  }
+
+  .resizer::before {
+    inset-block: 0;
+    width: 3px;
+  }
+
+  .resizer::after {
+    top: calc(50% - 1.25rem);
+    width: 0.375rem;
+    height: 2.5rem;
+    border-radius: 1rem;
+    background: var(--control-line);
+  }
+
+  .resizer:is(:hover, :focus-visible)::before,
+  .is-resizing .resizer::before {
+    background: var(--primary);
+  }
+
+  .resizer:is(:hover, :focus-visible)::after,
+  .is-resizing .resizer::after {
+    background: var(--primary);
+  }
+
+  .is-resizing {
+    cursor: col-resize;
+    user-select: none;
+  }
+
+  .filters > summary {
+    display: none;
+  }
+
+  .option {
+    min-height: 2rem;
+  }
+}
+
+/* Without JavaScript the search can't work, so the lists stand alone. */
+@media (scripting: none) {
+  .sidebar form {
+    display: none;
+  }
+}
+
+/* ---------- Text sections and category pages ---------- */
+
+.guide {
+  display: grid;
+  gap: 0 3rem;
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.prose {
+  min-width: 0;
+  max-width: 52rem;
+}
+
+.contents {
+  display: none;
+}
+
+@container (min-width: 58rem) {
+  .guide {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+  }
+
+  .contents {
+    position: sticky;
+    top: calc(var(--header-height, 3.6rem) + 2rem);
+    display: block;
+    align-self: start;
+    font-size: 0.9375rem;
+  }
+}
+
+.contents h2 {
+  font-size: 1rem;
+}
+
+.contents ul {
+  margin-top: 0.5rem;
+  border-left: 1px solid var(--line);
+}
+
+.contents a {
+  display: block;
+  padding: 0.3rem 0 0.3rem 1rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.contents a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.prose .demo {
+  margin-top: 1.5rem;
+}
+
+.worked {
+  max-width: 34rem;
+  margin-block: 1.75rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.prose .worked h3 {
+  margin-top: 0;
+  font-size: 1.0625rem;
+}
+
+.prose .worked ul {
+  padding: 0;
+  list-style: none;
+}
+
+.prose .worked li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.worked .stars {
+  font-size: 1.375rem;
+}
+
+.prose h1 {
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.prose h2 {
+  margin-top: 3rem;
+  font-size: 1.625rem;
+  letter-spacing: -0.015em;
+}
+
+.prose h3 {
+  margin-top: 2rem;
+  font-size: 1.2rem;
+}
+
+.prose :is(p, ul, ol, pre, .table-scroll) {
+  margin-top: 0.9rem;
+}
+
+.prose .lead {
+  color: var(--muted);
+  font-size: 1.1875rem;
+}
+
+.prose :is(ul, ol) {
+  padding-left: 1.4rem;
+}
+
+.prose li + li {
+  margin-top: 0.5rem;
+}
+
+.prose li > p:first-child {
+  margin-top: 0;
+}
+
+.prose pre {
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.prose :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding-bottom: 0.5rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.6rem 1.25rem 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th[scope="row"] {
+  font-weight: 500;
+}
+
+td code {
+  white-space: nowrap;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 1rem;
+}
+
+.breadcrumbs li + li::before {
+  content: "/" / "";
+  margin-right: 0.5rem;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  display: inline-block;
+  min-height: 1.5rem;
+}
+
+.breadcrumbs [aria-current] {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pages ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+}
+
+.pages a {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius);
+}
+
+.pages a:hover {
+  background: var(--primary-soft);
+}
+
+.pages [aria-current] {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.875rem;
+}
+
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.footer-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* In a short window, such as at 400% zoom, stuck bars would take too much of
+   the page. */
+@media (max-height: 30rem) {
+  html {
+    scroll-padding-block: 1rem;
+  }
+
+  .site-header,
+  .site-footer,
+  .contents,
+  .sidebar {
+    position: static;
+  }
+
+  .resizer {
+    position: relative;
+    top: 0;
+  }
+
+  .sidebar,
+  .resizer {
+    height: auto;
+  }
+}
+
+/* ---------- Dialogs ---------- */
+
+dialog {
+  width: min(44rem, calc(100vw - 2rem));
+  max-height: min(48rem, calc(100dvh - 2rem));
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog::backdrop {
+  background: var(--backdrop);
+}
+
+.dialog-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.75rem 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.dialog-head h2 {
+  font-size: 1.25rem;
+}
+
+.icon-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: var(--primary-soft);
+}
+
+.dialog-body {
+  padding: 1.25rem 1.5rem 1.75rem;
+  overflow-y: auto;
+  overflow-wrap: break-word;
+}
+
+.dialog-body:focus-visible {
+  outline-offset: -3px;
+}
+
+.dialog-body h3 {
+  margin-top: 1.75rem;
+  font-size: 1.125rem;
+}
+
+.dialog-body h4 {
+  margin-top: 1rem;
+}
+
+.dialog-body > :first-child {
+  margin-top: 0;
+}
+
+.dialog-body p,
+.dialog-body ul {
+  margin-top: 0.6rem;
+}
+
+.dialog-body ul {
+  padding-left: 1.25rem;
+}
+
+.dialog-body li + li {
+  margin-top: 0.35rem;
+}
+
+.updated {
+  color: var(--muted);
+}
+
+/* ---------- Preferences ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .option,
+  .button,
+  .icon-button,
+  .footer-link,
+  .skill {
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+}
+
+/* Windows contrast themes drop backgrounds, so the selected filter and the
+   "only" label keep an outline. */
+@media (forced-colors: active) {
+  .option:has(:checked),
+  .option[aria-current],
+  .pages [aria-current],
+  .pick,
+  .skill-agent.is-only {
+    outline: 1px solid;
+  }
+}
+
+@media print {
+  .sidebar,
+  .resizer,
+  .site-footer {
+    display: none;
+  }
+}

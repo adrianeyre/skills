@@ -1,0 +1,1250 @@
+[
+  {
+    "name": "review-loop",
+    "repo": "adrianeyre/review-loop",
+    "path": ".claude/skills/review-loop",
+    "category": "code-review",
+    "description": "One AI reviews your GitHub pull request, another fixes what it finds, and they go round until it's approved or a person takes over. Covers one PR, a whole repo or a whole org.",
+    "onlyFor": "claude",
+    "featured": true
+  },
+  {
+    "name": "code-review-and-quality",
+    "repo": "addyosmani/agent-skills",
+    "path": "skills/code-review-and-quality",
+    "category": "code-review",
+    "description": "Reviews a change along several axes before you merge it, whether you, another agent or a colleague wrote it."
+  },
+  {
+    "name": "code-simplification",
+    "repo": "addyosmani/agent-skills",
+    "path": "skills/code-simplification",
+    "category": "code-review",
+    "description": "Refactors working code that's harder to read than it should be, without changing what it does."
+  },
+  {
+    "name": "open-code-review",
+    "repo": "alibaba/open-code-review",
+    "path": "skills/open-code-review",
+    "category": "code-review",
+    "description": "Reviews workspace changes, commits or pull requests with Alibaba's OCR tool and reports findings line by line. Needs the ocr command-line tool."
+  },
+  {
+    "name": "code-review",
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/code-review",
+    "category": "code-review",
+    "description": "Checks the changes since a commit, branch or tag twice: against your coding standards, and against what the issue asked for."
+  },
+  {
+    "name": "find-bugs",
+    "repo": "getsentry/skills",
+    "path": "skills/find-bugs",
+    "category": "code-review",
+    "description": "Looks for bugs, vulnerabilities and quality problems in your branch's changes."
+  },
+  {
+    "name": "ponytail",
+    "repo": "DietrichGebert/ponytail",
+    "path": "skills/ponytail",
+    "category": "code-review",
+    "description": "Makes your agent work like a lazy senior developer: the smallest change that fully solves the task, with no needless code."
+  },
+  {
+    "name": "improve-codebase-architecture",
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/improve-codebase-architecture",
+    "category": "code-review",
+    "description": "Scans a codebase for modules worth deepening, shows them in a visual report, then works through the one you pick."
+  },
+  {
+    "name": "refactor",
+    "repo": "github/awesome-copilot",
+    "path": "skills/refactor",
+    "category": "code-review",
+    "description": "Makes small, safe refactors: extracting functions, renaming, breaking up oversized functions and improving types."
+  },
+  {
+    "name": "playwright-cli",
+    "repo": "microsoft/playwright-cli",
+    "path": "skills/playwright-cli",
+    "category": "testing",
+    "description": "Drives a real browser from the command line to try out pages and work with Playwright tests."
+  },
+  {
+    "name": "agent-browser",
+    "repo": "vercel-labs/agent-browser",
+    "path": "skills/agent-browser",
+    "category": "testing",
+    "description": "Gives your agent a browser it can use: open pages, click, fill in forms, take screenshots and pull out data."
+  },
+  {
+    "name": "webapp-testing",
+    "repo": "anthropics/skills",
+    "path": "skills/webapp-testing",
+    "category": "testing",
+    "description": "Tests a web app running on your machine with Playwright, including screenshots and browser logs."
+  },
+  {
+    "name": "test-driven-development",
+    "repo": "obra/superpowers",
+    "path": "skills/test-driven-development",
+    "category": "testing",
+    "description": "Has your agent write a failing test before any code, for every feature and bug fix."
+  },
+  {
+    "name": "tdd",
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/tdd",
+    "category": "testing",
+    "description": "Builds features and fixes bugs test first, one red-green-refactor loop at a time."
+  },
+  {
+    "name": "systematic-debugging",
+    "repo": "obra/superpowers",
+    "path": "skills/systematic-debugging",
+    "category": "testing",
+    "description": "Finds the root cause of a bug or failing test before proposing any fix."
+  },
+  {
+    "name": "diagnosing-bugs",
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/diagnosing-bugs",
+    "category": "testing",
+    "description": "A diagnosis loop for hard bugs and performance regressions."
+  },
+  {
+    "name": "browser-testing-with-devtools",
+    "repo": "addyosmani/agent-skills",
+    "path": "skills/browser-testing-with-devtools",
+    "category": "testing",
+    "description": "Inspects the DOM, console, network and performance of a live page through Chrome DevTools."
+  },
+  {
+    "name": "property-based-testing",
+    "repo": "trailofbits/skills",
+    "path": "plugins/property-based-testing/skills/property-based-testing",
+    "category": "testing",
+    "description": "Writes and debugs property-based tests with Hypothesis, fast-check, proptest and similar libraries."
+  },
+  {
+    "name": "python-testing-patterns",
+    "repo": "wshobson/agents",
+    "path": "plugins/python-development/skills/python-testing-patterns",
+    "category": "testing",
+    "description": "Sets up Python tests with pytest, fixtures and mocking."
+  },
+  {
+    "name": "vitest",
+    "repo": "antfu/skills",
+    "path": "skills/vitest",
+    "category": "testing",
+    "description": "Vitest reference for writing tests, mocking, coverage and fixtures."
+  },
+  {
+    "name": "brainstorming",
+    "repo": "obra/superpowers",
+    "path": "skills/brainstorming",
+    "category": "workflow",
+    "description": "Turns a rough idea into an agreed design before any code is written. The way in to the Superpowers workflow."
+  },
+  {
+    "name": "writing-plans",
+    "repo": "obra/superpowers",
+    "path": "skills/writing-plans",
+    "category": "workflow",
+    "description": "Turns a spec into a step-by-step implementation plan before your agent touches the code."
+  },
+  {
+    "name": "subagent-driven-development",
+    "repo": "obra/superpowers",
+    "path": "skills/subagent-driven-development",
+    "category": "workflow",
+    "description": "Carries out a plan by giving its independent tasks to subagents."
+  },
+  {
+    "name": "verification-before-completion",
+    "repo": "obra/superpowers",
+    "path": "skills/verification-before-completion",
+    "category": "workflow",
+    "description": "Makes your agent run the checks and show the output before it says the work is done."
+  },
+  {
+    "name": "grill-me",
+    "repo": "mattpocock/skills",
+    "path": "skills/productivity/grill-me",
+    "category": "workflow",
+    "description": "Interviews you relentlessly about a plan or design until the gaps are gone."
+  },
+  {
+    "name": "grill-with-docs",
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/grill-with-docs",
+    "category": "workflow",
+    "description": "The same tough interview as grill-me, writing decision records and a glossary as you go."
+  },
+  {
+    "name": "to-spec",
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/to-spec",
+    "category": "workflow",
+    "description": "Turns the conversation you've just had into a spec and files it in your issue tracker."
+  },
+  {
+    "name": "handoff",
+    "repo": "mattpocock/skills",
+    "path": "skills/productivity/handoff",
+    "category": "workflow",
+    "description": "Condenses the current conversation into a document another agent can pick up from."
+  },
+  {
+    "name": "spec-driven-development",
+    "repo": "addyosmani/agent-skills",
+    "path": "skills/spec-driven-development",
+    "category": "workflow",
+    "description": "Writes the spec before the code when you're starting a project, feature or big change."
+  },
+  {
+    "name": "planning-with-files",
+    "repo": "OthmanAdi/planning-with-files",
+    "path": "skills/planning-with-files",
+    "category": "workflow",
+    "description": "Keeps the plan, findings and progress in Markdown files, so long tasks survive a context reset."
+  },
+  {
+    "name": "office-hours",
+    "repo": "garrytan/gstack",
+    "path": "office-hours",
+    "category": "business",
+    "description": "Talks through a product or side-project idea like a startup office-hours session and ends with a design document. Part of gstack."
+  },
+  {
+    "name": "define-goal",
+    "repo": "openai/skills",
+    "path": "skills/.curated/define-goal",
+    "category": "workflow",
+    "description": "Helps you set a concrete, measurable goal before Codex starts work.",
+    "onlyFor": "codex"
+  },
+  {
+    "name": "gh-fix-ci",
+    "repo": "openai/skills",
+    "path": "skills/.curated/gh-fix-ci",
+    "category": "workflow",
+    "description": "Reads the logs of failing GitHub Actions checks, drafts a fix and applies it once you approve."
+  },
+  {
+    "name": "gh-address-comments",
+    "repo": "openai/skills",
+    "path": "skills/.curated/gh-address-comments",
+    "category": "workflow",
+    "description": "Works through the review comments on your branch's open pull request."
+  },
+  {
+    "name": "linear",
+    "repo": "openai/skills",
+    "path": "skills/.curated/linear",
+    "category": "workflow",
+    "description": "Reads, creates and updates issues and projects in Linear."
+  },
+  {
+    "name": "git-commit",
+    "repo": "github/awesome-copilot",
+    "path": "skills/git-commit",
+    "category": "workflow",
+    "description": "Reads your diff, splits it sensibly and writes conventional commit messages."
+  },
+  {
+    "name": "create-prd",
+    "repo": "phuryn/pm-skills",
+    "path": "pm-execution/skills/create-prd",
+    "category": "business",
+    "description": "Writes a lean product requirements document from an eight-section template."
+  },
+  {
+    "name": "pre-mortem",
+    "repo": "phuryn/pm-skills",
+    "path": "pm-execution/skills/pre-mortem",
+    "category": "business",
+    "description": "Stress-tests a launch plan by sorting its risks into real problems, overblown worries and things nobody is saying."
+  },
+  {
+    "name": "ui-ux-pro-max",
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/ui-ux-pro-max",
+    "category": "design",
+    "description": "A searchable library of interface styles, palettes, font pairings and UX guidelines for designing and reviewing interfaces."
+  },
+  {
+    "name": "frontend-design",
+    "repo": "anthropics/skills",
+    "path": "skills/frontend-design",
+    "category": "design",
+    "description": "Helps your agent commit to a distinctive visual direction instead of a templated look."
+  },
+  {
+    "name": "impeccable",
+    "repo": "pbakaus/impeccable",
+    "path": ".agents/skills/impeccable",
+    "category": "design",
+    "description": "Designs, critiques, audits and polishes interfaces, from landing pages to app screens."
+  },
+  {
+    "name": "stageshow",
+    "repo": "benjitaylor/skills",
+    "path": "stageshow",
+    "category": "design",
+    "description": "Builds product illustrations and animated demos that look like the real interface, from bento tiles to cursor walkthroughs, in React and CSS."
+  },
+  {
+    "name": "design-taste-frontend",
+    "repo": "Leonxlnx/taste-skill",
+    "path": "skills/taste-skill",
+    "category": "design",
+    "description": "Designs and critiques websites, landing pages and dashboards so they don't look AI-made."
+  },
+  {
+    "name": "emil-design-eng",
+    "repo": "emilkowalski/skills",
+    "path": "skills/emil-design-eng",
+    "category": "design",
+    "description": "Emil Kowalski's approach to interface motion: whether something should animate, then the right easing and duration."
+  },
+  {
+    "name": "improve-animations",
+    "repo": "emilkowalski/skills",
+    "path": "skills/improve-animations",
+    "category": "design",
+    "description": "Reviews and fixes animations you already have, including janky ones and dropped frames."
+  },
+  {
+    "name": "apple-design",
+    "repo": "emilkowalski/skills",
+    "path": "skills/apple-design",
+    "category": "design",
+    "description": "Brings Apple's approach to fluid, gesture-driven motion to the web."
+  },
+  {
+    "name": "web-design-guidelines",
+    "repo": "vercel-labs/agent-skills",
+    "path": "skills/web-design-guidelines",
+    "category": "design",
+    "description": "Reviews interface code against Vercel's Web Interface Guidelines, including accessibility."
+  },
+  {
+    "name": "accessibility-engineering",
+    "repo": "addyosmani/agent-skills",
+    "path": "skills/accessibility-engineering",
+    "category": "design",
+    "description": "Audits pages and components against WCAG 2.2 AA and fixes what it finds."
+  },
+  {
+    "name": "shadcn",
+    "repo": "shadcn-ui/ui",
+    "path": "skills/shadcn",
+    "category": "design",
+    "description": "Adds, fixes, styles and combines shadcn/ui components, with your project's setup in mind."
+  },
+  {
+    "name": "figma-design-to-code",
+    "repo": "figma/mcp-server-guide",
+    "path": "skills/figma-design-to-code",
+    "category": "design",
+    "description": "Turns Figma designs into code through the Figma MCP server."
+  },
+  {
+    "name": "figma-code-connect",
+    "repo": "figma/mcp-server-guide",
+    "path": "skills/figma-code-connect",
+    "category": "design",
+    "description": "Maps Figma components to the code that implements them with Code Connect."
+  },
+  {
+    "name": "vercel-react-best-practices",
+    "repo": "vercel-labs/agent-skills",
+    "path": "skills/react-best-practices",
+    "category": "web-mobile",
+    "description": "React and Next.js performance rules from Vercel's engineers, for writing and reviewing code."
+  },
+  {
+    "name": "vercel-composition-patterns",
+    "repo": "vercel-labs/agent-skills",
+    "path": "skills/composition-patterns",
+    "category": "web-mobile",
+    "description": "React patterns that replace piles of boolean props with components that compose."
+  },
+  {
+    "name": "vercel-react-view-transitions",
+    "repo": "vercel-labs/agent-skills",
+    "path": "skills/react-view-transitions",
+    "category": "web-mobile",
+    "description": "Adds smooth page and element transitions with React's View Transition API."
+  },
+  {
+    "name": "vue",
+    "repo": "antfu/skills",
+    "path": "skills/vue",
+    "category": "web-mobile",
+    "description": "Vue 3 reference: the Composition API, script setup, reactivity and built-in components."
+  },
+  {
+    "name": "nuxt",
+    "repo": "antfu/skills",
+    "path": "skills/nuxt",
+    "category": "web-mobile",
+    "description": "Nuxt reference: server routes, data fetching, middleware and hybrid rendering."
+  },
+  {
+    "name": "vite",
+    "repo": "antfu/skills",
+    "path": "skills/vite",
+    "category": "web-mobile",
+    "description": "Vite reference: configuration, the plugin API, server rendering and moving to Vite 8."
+  },
+  {
+    "name": "angular-developer",
+    "repo": "angular/skills",
+    "path": "angular-developer",
+    "category": "web-mobile",
+    "description": "The Angular team's guidance for components, services, signals and forms."
+  },
+  {
+    "name": "web-perf",
+    "repo": "cloudflare/skills",
+    "path": "skills/web-perf",
+    "category": "web-mobile",
+    "description": "Finds out why a site is slow and improves its Core Web Vitals and Lighthouse scores."
+  },
+  {
+    "name": "expo-native-ui",
+    "repo": "expo/skills",
+    "path": "plugins/expo/skills/expo-native-ui",
+    "category": "web-mobile",
+    "description": "Builds Expo screens that feel native, with proper controls, colours and SF Symbols."
+  },
+  {
+    "name": "expo-upgrade",
+    "repo": "expo/skills",
+    "path": "plugins/expo/skills/expo-upgrade",
+    "category": "web-mobile",
+    "description": "Upgrades the Expo SDK and sorts out the dependency problems that follow."
+  },
+  {
+    "name": "react-native-best-practices",
+    "repo": "callstackincubator/agent-skills",
+    "path": "skills/react-native-best-practices",
+    "category": "web-mobile",
+    "description": "Callstack's React Native performance guide: frame rate, start-up time, bundle size and memory leaks."
+  },
+  {
+    "name": "flutter-apply-architecture-best-practices",
+    "repo": "flutter/agent-plugins",
+    "path": "skills/flutter-apply-architecture-best-practices",
+    "category": "web-mobile",
+    "description": "Structures a Flutter app in the recommended layers, for new projects and refactors."
+  },
+  {
+    "name": "swiftui-expert-skill",
+    "repo": "AvdLee/SwiftUI-Agent-Skill",
+    "path": "skills/swiftui-expert-skill",
+    "category": "web-mobile",
+    "description": "Writes and reviews SwiftUI for iOS and macOS: state, layout, performance and accessibility."
+  },
+  {
+    "name": "wp-block-development",
+    "repo": "WordPress/agent-skills",
+    "path": "skills/wp-block-development",
+    "category": "web-mobile",
+    "description": "Builds WordPress blocks: block.json, attributes, supports and dynamic rendering."
+  },
+  {
+    "name": "wp-plugin-development",
+    "repo": "WordPress/agent-skills",
+    "path": "skills/wp-plugin-development",
+    "category": "web-mobile",
+    "description": "Builds WordPress plugins: hooks, settings pages, data storage and security."
+  },
+  {
+    "name": "api-and-interface-design",
+    "repo": "addyosmani/agent-skills",
+    "path": "skills/api-and-interface-design",
+    "category": "backend",
+    "description": "Designs stable APIs, module boundaries and type contracts."
+  },
+  {
+    "name": "api-design-principles",
+    "repo": "wshobson/agents",
+    "path": "plugins/backend-development/skills/api-design-principles",
+    "category": "backend",
+    "description": "REST and GraphQL design principles for building and reviewing APIs."
+  },
+  {
+    "name": "stripe-best-practices",
+    "repo": "stripe/ai",
+    "path": "skills/stripe-best-practices",
+    "category": "backend",
+    "description": "Stripe's own guidance on which payment APIs to use and how to integrate them."
+  },
+  {
+    "name": "better-auth-best-practices",
+    "repo": "better-auth/skills",
+    "path": "better-auth/best-practices",
+    "category": "backend",
+    "description": "Sets up Better Auth in TypeScript: adapters, sessions, plugins and environment variables."
+  },
+  {
+    "name": "email-best-practices",
+    "repo": "resend/resend-skills",
+    "path": "skills/email-best-practices",
+    "category": "backend",
+    "description": "Gets your app's emails delivered: SPF, DKIM, DMARC, bounces, consent and compliance."
+  },
+  {
+    "name": "react-email",
+    "repo": "resend/resend-skills",
+    "path": "skills/react-email",
+    "category": "backend",
+    "description": "Builds HTML emails with React components and sends them."
+  },
+  {
+    "name": "typescript-advanced-types",
+    "repo": "wshobson/agents",
+    "path": "plugins/javascript-typescript/skills/typescript-advanced-types",
+    "category": "backend",
+    "description": "Generics, conditional types, mapped types and the rest of TypeScript's advanced type system."
+  },
+  {
+    "name": "golang-how-to",
+    "repo": "samber/cc-skills-golang",
+    "path": "skills/golang-how-to",
+    "category": "backend",
+    "description": "Starts any Go task by loading the most relevant of samber's Go skills."
+  },
+  {
+    "name": "golang-concurrency",
+    "repo": "samber/cc-skills-golang",
+    "path": "skills/golang-concurrency",
+    "category": "backend",
+    "description": "Goroutine lifecycles, channels, mutexes and errgroup, without the leaks."
+  },
+  {
+    "name": "modern-python",
+    "repo": "trailofbits/skills",
+    "path": "plugins/modern-python/skills/modern-python",
+    "category": "backend",
+    "description": "Sets up Python projects with uv, ruff and ty, or moves them from pip, Poetry, mypy and Black."
+  },
+  {
+    "name": "dotnet-webapi",
+    "repo": "dotnet/skills",
+    "path": "plugins/dotnet-aspnetcore/skills/dotnet-webapi",
+    "category": "backend",
+    "description": "Builds ASP.NET Core Web API endpoints with correct HTTP semantics, OpenAPI and error handling."
+  },
+  {
+    "name": "analyzing-dotnet-performance",
+    "repo": "dotnet/skills",
+    "path": "plugins/dotnet-diag/skills/analyzing-dotnet-performance",
+    "category": "backend",
+    "description": "Scans .NET code for around 50 performance anti-patterns and ranks them by severity."
+  },
+  {
+    "name": "supabase-postgres-best-practices",
+    "repo": "supabase/agent-skills",
+    "path": "skills/supabase-postgres-best-practices",
+    "category": "data",
+    "description": "Postgres best practices from Supabase, for Postgres running anywhere."
+  },
+  {
+    "name": "supabase",
+    "repo": "supabase/agent-skills",
+    "path": "skills/supabase",
+    "category": "data",
+    "description": "Covers the whole Supabase platform: database, auth, edge functions, realtime and storage."
+  },
+  {
+    "name": "neon-postgres",
+    "repo": "neondatabase/agent-skills",
+    "path": "skills/neon-postgres",
+    "category": "data",
+    "description": "Serverless Postgres on Neon: connections, branching, autoscaling and instant restore."
+  },
+  {
+    "name": "mysql",
+    "repo": "planetscale/database-skills",
+    "path": "skills/mysql",
+    "category": "data",
+    "description": "Plans and reviews MySQL schemas, indexes, queries and migrations."
+  },
+  {
+    "name": "postgresql-table-design",
+    "repo": "wshobson/agents",
+    "path": "plugins/database-design/skills/postgresql-table-design",
+    "category": "data",
+    "description": "Designs and reviews PostgreSQL tables: data types, indexes and constraints."
+  },
+  {
+    "name": "prisma-client-api",
+    "repo": "prisma/skills",
+    "path": "prisma-client-api",
+    "category": "data",
+    "description": "Prisma Client reference: queries, filters, operators and client methods."
+  },
+  {
+    "name": "mongodb-schema-design",
+    "repo": "mongodb/agent-skills",
+    "path": "skills/mongodb-schema-design",
+    "category": "data",
+    "description": "MongoDB data modelling patterns, anti-patterns and moving from SQL."
+  },
+  {
+    "name": "redis-core",
+    "repo": "redis/agent-skills",
+    "path": "skills/redis-core",
+    "category": "data",
+    "description": "Picks the right Redis data structure and names keys consistently."
+  },
+  {
+    "name": "clickhouse-best-practices",
+    "repo": "ClickHouse/agent-skills",
+    "path": "skills/clickhouse-best-practices",
+    "category": "data",
+    "description": "Checks ClickHouse schemas, queries and settings against ClickHouse's own rules."
+  },
+  {
+    "name": "optimizing-ef-core-queries",
+    "repo": "dotnet/skills",
+    "path": "plugins/dotnet-data/skills/optimizing-ef-core-queries",
+    "category": "data",
+    "description": "Finds and fixes slow or memory-hungry Entity Framework Core queries."
+  },
+  {
+    "name": "dbt-transformation-patterns",
+    "repo": "wshobson/agents",
+    "path": "plugins/data-engineering/skills/dbt-transformation-patterns",
+    "category": "data",
+    "description": "Organises, tests and documents dbt models, including incremental ones."
+  },
+  {
+    "name": "bigquery-basics",
+    "repo": "google/skills",
+    "path": "skills/cloud/bigquery-basics",
+    "category": "data",
+    "description": "Runs SQL and manages datasets, tables and jobs in BigQuery."
+  },
+  {
+    "name": "jupyter-notebook",
+    "repo": "openai/skills",
+    "path": "skills/.curated/jupyter-notebook",
+    "category": "data",
+    "description": "Creates and edits Jupyter notebooks for experiments and tutorials."
+  },
+  {
+    "name": "differential-review",
+    "repo": "trailofbits/skills",
+    "path": "plugins/differential-review/skills/differential-review",
+    "category": "security",
+    "description": "Reviews a change for security problems, using git history and how far the change reaches."
+  },
+  {
+    "name": "security-audit",
+    "repo": "cloudflare/security-audit-skill",
+    "path": "skills/security-audit",
+    "category": "security",
+    "description": "Audits a codebase, API or service for vulnerabilities, or answers a focused security question."
+  },
+  {
+    "name": "semgrep",
+    "repo": "trailofbits/skills",
+    "path": "plugins/static-analysis/skills/semgrep",
+    "category": "security",
+    "description": "Runs a Semgrep scan with rulesets chosen for your languages, once you've approved the plan."
+  },
+  {
+    "name": "codeql",
+    "repo": "trailofbits/skills",
+    "path": "plugins/static-analysis/skills/codeql",
+    "category": "security",
+    "description": "Finds vulnerabilities by tracing untrusted data through your code with CodeQL."
+  },
+  {
+    "name": "supply-chain-risk-auditor",
+    "repo": "trailofbits/skills",
+    "path": "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor",
+    "category": "security",
+    "description": "Checks your dependencies for known advisories, abandoned packages and other supply-chain risks."
+  },
+  {
+    "name": "variant-analysis",
+    "repo": "trailofbits/skills",
+    "path": "plugins/variant-analysis/skills/variant-analysis",
+    "category": "security",
+    "description": "Takes one bug you've found and hunts for the same mistake across the codebase."
+  },
+  {
+    "name": "agentic-actions-auditor",
+    "repo": "trailofbits/skills",
+    "path": "plugins/agentic-actions-auditor/skills/agentic-actions-auditor",
+    "category": "security",
+    "description": "Audits GitHub Actions workflows that run AI agents for security holes."
+  },
+  {
+    "name": "gha-security-review",
+    "repo": "getsentry/skills",
+    "path": "skills/gha-security-review",
+    "category": "security",
+    "description": "Finds exploitable holes in GitHub Actions workflows, with a concrete attack for each one."
+  },
+  {
+    "name": "security-threat-model",
+    "repo": "openai/skills",
+    "path": "skills/.curated/security-threat-model",
+    "category": "security",
+    "description": "Writes a threat model from your actual repository: trust boundaries, assets, abuse paths and mitigations."
+  },
+  {
+    "name": "firebase-security-rules-auditor",
+    "repo": "firebase/agent-skills",
+    "path": "skills/firebase-security-rules-auditor",
+    "category": "security",
+    "description": "Audits Firestore and Cloud Storage rules for ways round them."
+  },
+  {
+    "name": "skill-inspector",
+    "repo": "NVIDIA/SkillSpector",
+    "path": "skills/skill-inspector",
+    "category": "security",
+    "description": "Checks whether an agent skill is safe before you install it, using NVIDIA SkillSpector."
+  },
+  {
+    "name": "git-guardrails-claude-code",
+    "repo": "mattpocock/skills",
+    "path": "skills/misc/git-guardrails-claude-code",
+    "category": "security",
+    "description": "Sets up Claude Code hooks that block dangerous git commands such as push and reset --hard.",
+    "onlyFor": "claude"
+  },
+  {
+    "name": "solve-challenge",
+    "repo": "ljagiello/ctf-skills",
+    "path": "solve-challenge",
+    "category": "security",
+    "description": "Triages a capture-the-flag challenge and hands it to the right specialist skill."
+  },
+  {
+    "name": "aws-cdk",
+    "repo": "aws/agent-toolkit-for-aws",
+    "path": "plugins/aws-core/skills/aws-cdk",
+    "category": "cloud",
+    "description": "Writes, deploys and troubleshoots AWS infrastructure with the CDK in TypeScript or Python."
+  },
+  {
+    "name": "aws-serverless",
+    "repo": "aws/agent-toolkit-for-aws",
+    "path": "plugins/aws-core/skills/aws-serverless",
+    "category": "cloud",
+    "description": "Picks between Lambda, API Gateway, EventBridge and Step Functions, then helps you build."
+  },
+  {
+    "name": "aws-iam",
+    "repo": "aws/agent-toolkit-for-aws",
+    "path": "plugins/aws-core/skills/aws-iam",
+    "category": "cloud",
+    "description": "Corrects the IAM details agents often get wrong, and drafts baseline policies from your code."
+  },
+  {
+    "name": "aws-billing-and-cost-management",
+    "repo": "aws/agent-toolkit-for-aws",
+    "path": "plugins/aws-core/skills/aws-billing-and-cost-management",
+    "category": "cloud",
+    "description": "Works out where your AWS money goes and how to spend less."
+  },
+  {
+    "name": "cloudflare",
+    "repo": "cloudflare/skills",
+    "path": "skills/cloudflare",
+    "category": "cloud",
+    "description": "Chooses the right Cloudflare products for an app, API or agent."
+  },
+  {
+    "name": "workers-best-practices",
+    "repo": "cloudflare/skills",
+    "path": "skills/workers-best-practices",
+    "category": "cloud",
+    "description": "Production best practices for writing and reviewing Cloudflare Workers."
+  },
+  {
+    "name": "azure-prepare",
+    "repo": "microsoft/azure-skills",
+    "path": "skills/azure-prepare",
+    "category": "cloud",
+    "description": "Gets a project ready for Azure: azure.yaml, Bicep or Terraform, and Dockerfiles."
+  },
+  {
+    "name": "azure-diagnostics",
+    "repo": "microsoft/azure-skills",
+    "path": "skills/azure-diagnostics",
+    "category": "cloud",
+    "description": "Debugs production problems on Azure with AppLens, Azure Monitor and resource health."
+  },
+  {
+    "name": "cloud-run-basics",
+    "repo": "google/skills",
+    "path": "skills/cloud/cloud-run-basics",
+    "category": "cloud",
+    "description": "Deploys services, jobs and worker pools to Google Cloud Run."
+  },
+  {
+    "name": "gke-basics",
+    "repo": "google/skills",
+    "path": "skills/cloud/gke-basics",
+    "category": "cloud",
+    "description": "Sets up Google Kubernetes Engine clusters and deploys workloads to them."
+  },
+  {
+    "name": "terraform-style-guide",
+    "repo": "hashicorp/agent-skills",
+    "path": "plugins/terraform/skills/terraform-style-guide",
+    "category": "cloud",
+    "description": "Writes Terraform in HashiCorp's official style."
+  },
+  {
+    "name": "terraform-test",
+    "repo": "hashicorp/agent-skills",
+    "path": "plugins/terraform/skills/terraform-test",
+    "category": "cloud",
+    "description": "Writes and runs Terraform tests."
+  },
+  {
+    "name": "k8s-manifest-generator",
+    "repo": "wshobson/agents",
+    "path": "plugins/kubernetes-operations/skills/k8s-manifest-generator",
+    "category": "cloud",
+    "description": "Creates production-ready Kubernetes manifests."
+  },
+  {
+    "name": "prometheus-configuration",
+    "repo": "wshobson/agents",
+    "path": "plugins/observability-monitoring/skills/prometheus-configuration",
+    "category": "cloud",
+    "description": "Sets up Prometheus to collect and store metrics."
+  },
+  {
+    "name": "deploy-to-vercel",
+    "repo": "vercel-labs/agent-skills",
+    "path": "skills/deploy-to-vercel",
+    "category": "cloud",
+    "description": "Deploys your site or app to Vercel and gives you the link."
+  },
+  {
+    "name": "firebase-basics",
+    "repo": "firebase/agent-skills",
+    "path": "skills/firebase-basics",
+    "category": "cloud",
+    "description": "Sets up the Firebase CLI, signs in and creates or selects a project."
+  },
+  {
+    "name": "ci-cd-and-automation",
+    "repo": "addyosmani/agent-skills",
+    "path": "skills/ci-cd-and-automation",
+    "category": "cloud",
+    "description": "Sets up build and deployment pipelines with quality gates."
+  },
+  {
+    "name": "sentry",
+    "repo": "openai/skills",
+    "path": "skills/.curated/sentry",
+    "category": "cloud",
+    "description": "Looks up Sentry issues and summarises recent production errors. Read-only."
+  },
+  {
+    "name": "skill-creator",
+    "repo": "anthropics/skills",
+    "path": "skills/skill-creator",
+    "category": "ai",
+    "description": "Creates, improves and measures your own agent skills."
+  },
+  {
+    "name": "mcp-builder",
+    "repo": "anthropics/skills",
+    "path": "skills/mcp-builder",
+    "category": "ai",
+    "description": "A guide to building good MCP servers, so agents can use your APIs and services."
+  },
+  {
+    "name": "claude-api",
+    "repo": "anthropics/skills",
+    "path": "skills/claude-api",
+    "category": "ai",
+    "description": "Up-to-date reference for building with the Claude API and SDKs."
+  },
+  {
+    "name": "find-skills",
+    "repo": "vercel-labs/skills",
+    "path": "skills/find-skills",
+    "category": "ai",
+    "description": "Finds and installs a skill for the task in hand."
+  },
+  {
+    "name": "openai-docs",
+    "repo": "openai/skills",
+    "path": "skills/.curated/openai-docs",
+    "category": "ai",
+    "description": "Answers questions about OpenAI's products and APIs from the official docs, with citations."
+  },
+  {
+    "name": "chatgpt-apps",
+    "repo": "openai/skills",
+    "path": "skills/.curated/chatgpt-apps",
+    "category": "ai",
+    "description": "Builds apps for ChatGPT with the Apps SDK: an MCP server plus a widget interface."
+  },
+  {
+    "name": "migrate-to-codex",
+    "repo": "openai/skills",
+    "path": "skills/.curated/migrate-to-codex",
+    "category": "ai",
+    "description": "Moves your instruction files, skills, agents and MCP settings over to Codex.",
+    "onlyFor": "codex"
+  },
+  {
+    "name": "gemini-api-dev",
+    "repo": "google-gemini/gemini-skills",
+    "path": "skills/gemini-api-dev",
+    "category": "ai",
+    "description": "Google's guide to calling the Gemini API for text, images, video and audio."
+  },
+  {
+    "name": "langchain-build-agent",
+    "repo": "langchain-ai/langchain-skills",
+    "path": "skills/langchain-build-agent",
+    "category": "ai",
+    "description": "Builds LLM apps with LangChain, LangGraph and Deep Agents."
+  },
+  {
+    "name": "hf-cli",
+    "repo": "huggingface/skills",
+    "path": "skills/hf-cli",
+    "category": "ai",
+    "description": "Downloads, uploads and manages models and datasets on the Hugging Face Hub."
+  },
+  {
+    "name": "trl-training",
+    "repo": "huggingface/skills",
+    "path": "skills/trl-training",
+    "category": "ai",
+    "description": "Fine-tunes language models with TRL: SFT, DPO, GRPO and more."
+  },
+  {
+    "name": "agents-sdk",
+    "repo": "cloudflare/skills",
+    "path": "skills/agents-sdk",
+    "category": "ai",
+    "description": "Builds and debugs apps with the Cloudflare Agents SDK."
+  },
+  {
+    "name": "rag-implementation",
+    "repo": "wshobson/agents",
+    "path": "plugins/llm-application-dev/skills/rag-implementation",
+    "category": "ai",
+    "description": "Builds retrieval-augmented generation with vector databases and semantic search."
+  },
+  {
+    "name": "writing-for-agents",
+    "repo": "mattpocock/skills",
+    "path": "skills/productivity/writing-for-agents",
+    "category": "ai",
+    "description": "Writes better skills, AGENTS.md and CLAUDE.md files."
+  },
+  {
+    "name": "claude-settings-audit",
+    "repo": "getsentry/skills",
+    "path": "skills/claude-settings-audit",
+    "category": "ai",
+    "description": "Reads your repository and recommends which read-only commands Claude Code can run without asking.",
+    "onlyFor": "claude"
+  },
+  {
+    "name": "github-copilot-starter",
+    "repo": "github/awesome-copilot",
+    "path": "skills/github-copilot-starter",
+    "category": "ai",
+    "description": "Sets up GitHub Copilot's configuration for a new project, based on its technology.",
+    "onlyFor": "copilot"
+  },
+  {
+    "name": "copilot-instructions-blueprint-generator",
+    "repo": "github/awesome-copilot",
+    "path": "skills/copilot-instructions-blueprint-generator",
+    "category": "ai",
+    "description": "Generates a copilot-instructions.md so GitHub Copilot follows your project's standards.",
+    "onlyFor": "copilot"
+  },
+  {
+    "name": "pdf",
+    "repo": "anthropics/skills",
+    "path": "skills/pdf",
+    "category": "documents",
+    "description": "Reads, merges, splits, rotates, watermarks and fills in PDF files."
+  },
+  {
+    "name": "docx",
+    "repo": "anthropics/skills",
+    "path": "skills/docx",
+    "category": "documents",
+    "description": "Creates and edits Word documents."
+  },
+  {
+    "name": "pptx",
+    "repo": "anthropics/skills",
+    "path": "skills/pptx",
+    "category": "documents",
+    "description": "Creates, reads and edits PowerPoint decks."
+  },
+  {
+    "name": "xlsx",
+    "repo": "anthropics/skills",
+    "path": "skills/xlsx",
+    "category": "documents",
+    "description": "Opens, fixes and builds spreadsheets, including Excel and CSV files."
+  },
+  {
+    "name": "doc-coauthoring",
+    "repo": "anthropics/skills",
+    "path": "skills/doc-coauthoring",
+    "category": "documents",
+    "description": "Takes you step by step through writing a proposal, spec or decision document together."
+  },
+  {
+    "name": "humanizer",
+    "repo": "blader/humanizer",
+    "path": "skills/humanizer",
+    "category": "documents",
+    "description": "Rewrites AI-sounding text so it reads like you, without changing what it says."
+  },
+  {
+    "name": "documentation-and-adrs",
+    "repo": "addyosmani/agent-skills",
+    "path": "skills/documentation-and-adrs",
+    "category": "documents",
+    "description": "Records decisions as you make them and spots docs that no longer match the code."
+  },
+  {
+    "name": "archify",
+    "repo": "tt-a1i/archify",
+    "path": "archify",
+    "category": "documents",
+    "description": "Turns requirements, Mermaid or code into clear architecture, sequence and data-flow diagrams."
+  },
+  {
+    "name": "diagram-design",
+    "repo": "cathrynlavery/diagram-design",
+    "path": "skills/diagram-design",
+    "category": "documents",
+    "description": "Draws branded diagrams, from flowcharts and timelines to quadrants."
+  },
+  {
+    "name": "understand",
+    "repo": "KnowifyLab/Understand-Anything",
+    "path": "understand-anything-plugin/skills/understand",
+    "category": "documents",
+    "description": "Turns a codebase into an interactive graph of its parts and how they connect."
+  },
+  {
+    "name": "excalidraw-diagram-generator",
+    "repo": "github/awesome-copilot",
+    "path": "skills/excalidraw-diagram-generator",
+    "category": "documents",
+    "description": "Draws Excalidraw diagrams from a plain description."
+  },
+  {
+    "name": "obsidian-markdown",
+    "repo": "obsidianmd/obsidian-skills",
+    "path": "plugins/obsidian/skills/obsidian-markdown",
+    "category": "documents",
+    "description": "Writes Obsidian notes with wikilinks, embeds, callouts and properties."
+  },
+  {
+    "name": "gws-gmail",
+    "repo": "googleworkspace/cli",
+    "path": "skills/gws-gmail",
+    "category": "documents",
+    "description": "Sends, reads and manages Gmail through the gws command-line tool."
+  },
+  {
+    "name": "gws-sheets",
+    "repo": "googleworkspace/cli",
+    "path": "skills/gws-sheets",
+    "category": "documents",
+    "description": "Reads and writes Google Sheets through the gws command-line tool."
+  },
+  {
+    "name": "seo-audit",
+    "repo": "coreyhaines31/marketingskills",
+    "path": "skills/seo-audit",
+    "category": "marketing",
+    "description": "Works out why a page won't rank or traffic has dropped, from indexing to on-page content."
+  },
+  {
+    "name": "ai-seo",
+    "repo": "coreyhaines31/marketingskills",
+    "path": "skills/ai-seo",
+    "category": "marketing",
+    "description": "Helps your content get cited in AI answers from ChatGPT, Perplexity and Google."
+  },
+  {
+    "name": "seo",
+    "repo": "AgriciDaniel/claude-seo",
+    "path": "skills/seo",
+    "category": "marketing",
+    "description": "Audits a whole site or one page: technical SEO, schema, content quality and images."
+  },
+  {
+    "name": "schema",
+    "repo": "coreyhaines31/marketingskills",
+    "path": "skills/schema",
+    "category": "marketing",
+    "description": "Adds, fixes and validates structured data (JSON-LD)."
+  },
+  {
+    "name": "copywriting",
+    "repo": "coreyhaines31/marketingskills",
+    "path": "skills/copywriting",
+    "category": "marketing",
+    "description": "Writes and rewrites the copy on home, landing, pricing and feature pages."
+  },
+  {
+    "name": "cro",
+    "repo": "coreyhaines31/marketingskills",
+    "path": "skills/cro",
+    "category": "marketing",
+    "description": "Works out why a page or form isn't converting and what to change first."
+  },
+  {
+    "name": "launch",
+    "repo": "coreyhaines31/marketingskills",
+    "path": "skills/launch",
+    "category": "marketing",
+    "description": "Plans a product or feature launch, from waitlist to announcement."
+  },
+  {
+    "name": "pricing",
+    "repo": "coreyhaines31/marketingskills",
+    "path": "skills/pricing",
+    "category": "marketing",
+    "description": "Helps you set prices, tiers and packaging, or change them for existing customers."
+  },
+  {
+    "name": "last30days",
+    "repo": "mvanhorn/last30days-skill",
+    "path": "skills/last30days",
+    "category": "research",
+    "description": "Finds out what people have been saying about any topic over the last 30 days."
+  },
+  {
+    "name": "literature-review",
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "path": "skills/literature-review",
+    "category": "research",
+    "description": "Runs systematic and narrative literature reviews across PubMed, arXiv, Semantic Scholar and more."
+  },
+  {
+    "name": "citation-management",
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "path": "skills/citation-management",
+    "category": "research",
+    "description": "Finds papers, checks citations and extracts accurate metadata."
+  },
+  {
+    "name": "statistical-analysis",
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "path": "skills/statistical-analysis",
+    "category": "research",
+    "description": "Chooses the right statistical test, checks its assumptions and reports the result."
+  },
+  {
+    "name": "scientific-writing",
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "path": "skills/scientific-writing",
+    "category": "research",
+    "description": "Drafts, revises and audits scientific papers, tracking the evidence behind each claim."
+  },
+  {
+    "name": "biopython",
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "path": "skills/biopython",
+    "category": "research",
+    "description": "Biopython workflows for sequences, FASTA and GenBank files, and PubMed."
+  },
+  {
+    "name": "matplotlib",
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "path": "skills/matplotlib",
+    "category": "research",
+    "description": "Makes publication-ready scientific plots with Matplotlib."
+  },
+  {
+    "name": "socratic-tutor",
+    "repo": "janestreet/agent_skills",
+    "path": "socratic-tutor",
+    "category": "research",
+    "description": "Teaches you a topic by asking questions, tracking your level and coming back to what you missed."
+  },
+  {
+    "name": "teach",
+    "repo": "mattpocock/skills",
+    "path": "skills/productivity/teach",
+    "category": "research",
+    "description": "Teaches you a new skill or concept inside your own workspace."
+  },
+  {
+    "name": "remotion-best-practices",
+    "repo": "remotion-dev/skills",
+    "path": "skills/remotion-best-practices",
+    "category": "creative",
+    "description": "The starting point for making videos in React with Remotion."
+  },
+  {
+    "name": "hyperframes",
+    "repo": "heygen-com/hyperframes",
+    "path": "skills/hyperframes",
+    "category": "creative",
+    "description": "Makes and renders videos from HTML: launch films, explainers, captions and overlays."
+  },
+  {
+    "name": "canvas-design",
+    "repo": "anthropics/skills",
+    "path": "skills/canvas-design",
+    "category": "creative",
+    "description": "Creates posters and other static artwork as PNG or PDF files."
+  },
+  {
+    "name": "algorithmic-art",
+    "repo": "anthropics/skills",
+    "path": "skills/algorithmic-art",
+    "category": "creative",
+    "description": "Makes generative art with p5.js that you can explore by changing its settings."
+  },
+  {
+    "name": "web-artifacts-builder",
+    "repo": "anthropics/skills",
+    "path": "skills/web-artifacts-builder",
+    "category": "creative",
+    "description": "Builds larger claude.ai artifacts with React, Tailwind CSS and shadcn/ui.",
+    "onlyFor": "claude"
+  },
+  {
+    "name": "godot-gdscript",
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/godot/godot-gdscript",
+    "category": "creative",
+    "description": "Writes GDScript for Godot 4 and ports older Godot 3 code."
+  },
+  {
+    "name": "godot-2d-movement",
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/godot/godot-2d-movement",
+    "category": "creative",
+    "description": "Builds 2D character movement in Godot 4, for platformers and top-down games."
+  }
+]

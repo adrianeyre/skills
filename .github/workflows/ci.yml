@@ -1,0 +1,55 @@
+# Checks every pull request, and main after a merge. Each check is a job of
+# its own, so they run side by side and the slowest one sets the time.
+# release.yml waits for this to pass on main.
+#
+# Node and pnpm come from devEngines in package.json. The browser tests use
+# the Chrome that GitHub's runners come with.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer push to a pull request replaces the run before it.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      # Every check reports, even when another has failed.
+      fail-fast: false
+      matrix:
+        include:
+          - name: Format
+            run: pnpm format:check
+          - name: Lint
+            run: pnpm lint
+          - name: Types
+            run: pnpm typecheck
+          - name: Data and pages
+            run: pnpm test:unit
+          - name: Behaviour
+            run: pnpm test:behaviour
+          - name: Accessibility
+            run: pnpm test:accessibility
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+      - run: pnpm install --frozen-lockfile
+      - run: ${{ matrix.run }}
