@@ -52,21 +52,22 @@ await buildSite();
 const { url, close } = await serve(0);
 const browser = await chromium.launch({ channel: "chrome" });
 try {
-  await Promise.all(
-    shots.map(async ({ name, path, width, height, dark, before }) => {
-      const page = await browser.newPage({
-        viewport: { width: width ?? 1360, height: height ?? 850 },
-        colorScheme: dark ? "dark" : "light",
-        reducedMotion: "reduce",
-      });
-      await page.goto(url + path);
-      await page.evaluate("document.fonts.ready");
-      await page.waitForLoadState("networkidle");
-      await before?.(page);
-      await page.screenshot({ path: join(out, `${name}.png`) });
-      await page.close();
-    }),
-  );
+  for (const { name, path, width, height, dark, before } of shots) {
+    const page = await browser.newPage({
+      viewport: { width: width ?? 1360, height: height ?? 850 },
+      colorScheme: dark ? "dark" : "light",
+      reducedMotion: "reduce",
+    });
+    await page.goto(url + path);
+    await page.evaluate("document.fonts.ready");
+    await page.waitForLoadState("networkidle");
+    await before?.(page);
+    // Chrome can draw the header over the footer in its first screenshot of a
+    // page, so that one is thrown away.
+    await page.screenshot();
+    await page.screenshot({ path: join(out, `${name}.png`) });
+    await page.close();
+  }
 } finally {
   await browser.close();
   close();
