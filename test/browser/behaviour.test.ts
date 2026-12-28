@@ -75,20 +75,64 @@ test("a shared address brings back the search, filters and order", async () => {
   await page.close();
 });
 
-test("showing more moves focus to the first new skill", async () => {
+test("more results show as the page scrolls, to the last one", async () => {
   const page = await open("/?agent=codex");
-  await page.locator("#results .skill").first().waitFor();
-  assert.equal(await page.locator("#results .skill").count(), 50);
-  await page.getByRole("button", { name: "Show more skills" }).click();
-  assert.equal(await page.locator("#results .skill").count(), 100);
-  assert.ok(
-    await page
-      .locator("#results .skill")
-      .nth(50)
-      .locator("h3 a")
-      .evaluate((link) => link === document.activeElement),
+  const cards = page.locator("#results .skill");
+  await cards.first().waitFor();
+  assert.equal(await cards.count(), 50);
+  await page.evaluate("scrollTo(0, document.body.scrollHeight)");
+  await page.waitForFunction(
+    () => document.querySelectorAll("#results .skill").length > 50,
   );
+  assert.equal(await page.getByRole("button", { name: /more/ }).count(), 0);
+
+  // A search with a few pages of results ends with every one of them.
+  await page.getByLabel("Search all skills").fill("postgres");
+  await page.waitForFunction(() => location.search.includes("postgres"));
+  const total = parseInt(
+    (await page.locator("#result-count").textContent()) ?? "",
+  );
+  assert.ok(total > 50, String(total));
+  await page.waitForFunction((total) => {
+    scrollTo(0, document.body.scrollHeight);
+    return document.querySelectorAll("#results .skill").length === total;
+  }, total);
   await page.close();
+});
+
+test("a tall window fills with results without scrolling", async () => {
+  const page = await open("/?agent=codex", {
+    viewport: { width: 1280, height: 6000 },
+  });
+  await page.waitForFunction(() => {
+    const list = document.querySelector("#results-list");
+    return (list?.getBoundingClientRect().bottom ?? 0) > innerHeight;
+  });
+  await page.close();
+});
+
+test("a card's category and stars sit just above its line", async () => {
+  for (const path of ["/", "/?q=postgres", "/category/security/"]) {
+    const page = await open(path);
+    await page.locator(".skill-notes:visible").first().waitFor();
+    const gaps = await page.locator(".skill:visible").evaluateAll((cards) =>
+      cards.flatMap((card) => {
+        const notes = card.querySelector(".skill-notes");
+        const facts = card.querySelector(".skill-facts");
+        return notes === null || facts === null
+          ? []
+          : [
+              Math.round(
+                facts.getBoundingClientRect().top -
+                  notes.getBoundingClientRect().bottom,
+              ),
+            ];
+      }),
+    );
+    assert.ok(gaps.length > 0);
+    assert.deepEqual([...new Set(gaps)], [12], path);
+    await page.close();
+  }
 });
 
 test("a search that finds nothing says what to do", async () => {

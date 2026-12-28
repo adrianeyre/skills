@@ -15,7 +15,7 @@
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
     "test": "node site/build.ts && node --test \"test/**/*.test.ts\"",
     "test:unit": "node site/build.ts && node --test \"test/*.test.ts\"",
-    "test:behaviour": "node site/build.ts && node --test test/browser/behaviour.test.ts",
+    "test:behaviour": "node site/build.ts && node --test test/browser/behaviour.test.ts test/browser/settings.test.ts",
     "test:accessibility": "node site/build.ts && node --test test/browser/accessibility.test.ts",
     "typecheck": "tsc && tsc -p site/browser && tsc -p site/demos",
     "lint": "eslint .",

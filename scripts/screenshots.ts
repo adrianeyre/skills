@@ -44,6 +44,7 @@ const shots: readonly {
       );
     },
   },
+  { name: "settings", path: "/settings/" },
   { name: "phone", path: "/", width: 390, height: 844 },
 ];
 
