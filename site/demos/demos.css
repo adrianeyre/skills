@@ -1,0 +1,260 @@
+/* The illustrations' own styles. The kit's are in a layer, so these win. */
+
+.sd .ss-stage,
+.ad .ss-stage,
+.fd .ss-stage {
+  --ss-accent: #0a6847;
+  --ss-accent-soft: #dcefe4;
+  --ss-font: "IBM Plex Sans", system-ui, sans-serif;
+  --ss-mono: "JetBrains Mono", ui-monospace, monospace;
+  --ss-well: var(--well);
+  --ss-text: #4a5d54;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--ss-well);
+}
+
+.sd .ss-stage[data-theme="dark"],
+.ad .ss-stage[data-theme="dark"],
+.fd .ss-stage[data-theme="dark"] {
+  --ss-accent: #6adba9;
+  --ss-accent-soft: #173a2b;
+  --ss-accent-text: #6adba9;
+  --ss-well: var(--well);
+  --ss-text: #a5b8ae;
+}
+
+/* ---------- Search and install ---------- */
+
+.sd-window {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  width: 640px;
+  height: 460px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.sd-page {
+  display: flex;
+  height: 100%;
+  background: var(--ss-surface);
+}
+
+.sd-side {
+  display: grid;
+  flex: none;
+  align-content: start;
+  gap: 17px;
+  width: 132px;
+  padding: 24px 16px;
+  border-right: 1px solid var(--ss-line);
+  background: var(--ss-canvas);
+}
+
+.sd-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sd-main {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 16px 0;
+}
+
+.sd .ss-field {
+  width: 340px;
+}
+
+.sd-list {
+  width: 340px;
+  margin-top: 10px;
+}
+
+.sd .ss-row__title,
+.fd .ss-row__title {
+  font-family: var(--ss-mono);
+}
+
+.sd-tile {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--ss-accent-soft);
+  color: var(--ss-accent-text);
+}
+
+.sd-terminal {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  width: 432px;
+  height: 164px;
+  box-shadow: var(--ss-shadow-hero);
+  opacity: 0;
+  transform: translateY(14px);
+  will-change: transform;
+  transition:
+    opacity 0.3s ease,
+    transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.sd-terminal[data-show="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.sd-terminal .ss-term__prompt {
+  white-space: pre-wrap;
+}
+
+.sd-terminal .ss-term {
+  --ss-term-dim: #9d9da6;
+}
+
+.sd-line {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.sd-line[data-show="true"] {
+  opacity: 1;
+}
+
+.sd-rest {
+  position: absolute;
+  top: 330px;
+  left: 500px;
+}
+
+.sd .ss-stage[data-layout="compact"] {
+  .sd-window {
+    top: 16px;
+    left: 16px;
+    width: 400px;
+  }
+
+  .sd-side {
+    display: none;
+  }
+
+  .sd-main {
+    padding: 12px 12px 0;
+  }
+
+  .ss-field,
+  .sd-list {
+    width: 302px;
+  }
+
+  .sd-terminal {
+    right: 16px;
+    bottom: 16px;
+    width: 326px;
+    height: 160px;
+  }
+
+  .sd-rest {
+    top: 290px;
+    left: 290px;
+  }
+}
+
+/* ---------- One skill, every agent ---------- */
+
+.ad-file {
+  position: absolute;
+  top: 38px;
+  left: 20px;
+  display: grid;
+  align-content: start;
+  gap: 11px;
+  width: 102px;
+  height: 120px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--ss-surface);
+  box-shadow: var(--ss-shadow-ground);
+}
+
+.ad-name {
+  color: var(--ss-text-strong);
+  font: 600 13px/1.4 var(--ss-mono);
+}
+
+.ad-agents {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  display: grid;
+  gap: 7px;
+  width: 124px;
+}
+
+.ad-agent {
+  height: 28px;
+  border-radius: 8px;
+  background: var(--ss-surface);
+  box-shadow: var(--ss-shadow-ground);
+  color: var(--ss-text-strong);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 28px;
+  text-align: center;
+}
+
+/* ---------- A skill's folder ---------- */
+
+.fd-window {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  width: 584px;
+  height: 300px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.fd-side {
+  display: grid;
+  gap: 4px;
+  padding: 4px 8px;
+}
+
+.fd-folder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--ss-text-strong);
+  font-size: 13px;
+}
+
+.fd-folder[data-selected] {
+  background: var(--ss-accent-soft);
+  color: var(--ss-accent-text);
+  font-weight: 600;
+}
+
+.fd-files {
+  padding: 8px 6px;
+}
+
+.fd-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--ss-accent-text);
+}
+
+.fd .ss-stage[data-layout="compact"] .fd-window {
+  top: 16px;
+  left: 16px;
+  width: 326px;
+}

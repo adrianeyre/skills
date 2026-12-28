@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "types": ["node"], "lib": ["es2024", "dom"] },
+  "include": [
+    "site/*.ts",
+    "site/brand",
+    "scripts",
+    "test",
+    ".github/release-version.ts"
+  ]
+}

@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+# Written by semantic-release and `pnpm catalogue`.
+CHANGELOG.md
+data/skills.json
+data/sources.json
+dist/
+# Copied unchanged from Stageshow.
+site/demos/kit/
